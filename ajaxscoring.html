@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajax Systems | Market Scoring Framework</title>
+  <style>
+    :root{
+      --bg:#07111f; --panel:#0d1b2e; --panel2:#12243b; --text:#eaf1f8; --muted:#9fb0c5;
+      --accent:#33d6a6; --accent2:#4aa3ff; --line:rgba(255,255,255,.11); --warn:#ffc857;
+      --danger:#ff6b6b;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 10% 0%,#123051 0,#07111f 42%,#050912 100%);color:var(--text);line-height:1.55}
+    a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0 28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#03111d;font-weight:900}.tag{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.04)}
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}.card{background:linear-gradient(180deg,rgba(18,36,59,.88),rgba(9,20,35,.9));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 60px rgba(0,0,0,.28)}.hero-main{padding:42px}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.14em}.hero h1{font-size:48px;line-height:1.05;margin:14px 0 18px;letter-spacing:-1.6px}.hero p{color:var(--muted);font-size:18px;margin:0;max-width:720px}.hero-side{padding:28px;display:flex;flex-direction:column;gap:18px}.mini{padding:18px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid var(--line)}.mini .num{font-size:34px;font-weight:850}.mini span{color:var(--muted);font-size:13px}.grid{display:grid;gap:18px}.grid-3{grid-template-columns:repeat(3,1fr);margin-top:22px}.metric{padding:22px}.metric h3{margin:0 0 8px;font-size:21px}.metric p{margin:0;color:var(--muted);font-size:14px}.section{margin-top:34px}.section h2{font-size:31px;margin:0 0 16px;letter-spacing:-.6px}.section-intro{color:var(--muted);margin:0 0 18px;max-width:860px}.table-card{padding:22px;overflow:hidden}table{width:100%;border-collapse:collapse}th,td{padding:14px 13px;border-bottom:1px solid var(--line);text-align:left}th{color:#cfe1f5;font-size:13px;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.035)}td{color:#eef6ff}.muted{color:var(--muted)}.score-pill{display:inline-flex;min-width:36px;height:30px;align-items:center;justify-content:center;border-radius:999px;background:rgba(51,214,166,.14);border:1px solid rgba(51,214,166,.35);color:#bfffea;font-weight:800}.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));}.two{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:auto;color:#d8ecff}.rank{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.rank:last-child{border-bottom:0}.rank b{width:78px}.rank .value{width:52px;text-align:right;font-weight:800;color:#dff}.note{padding:18px;border-left:4px solid var(--accent);background:rgba(51,214,166,.08);border-radius:16px;color:#cfe1f5}.footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}.calc small{color:var(--muted)}
+    @media(max-width:860px){.hero,.two,.grid-3{grid-template-columns:1fr}.hero h1{font-size:36px}.hero-main{padding:28px}th,td{font-size:13px;padding:10px 8px}.wrap{padding:18px 14px 42px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand"><div class="logo">A</div><div>Ajax Systems<br><span class="muted" style="font-size:12px;font-weight:500">Market Scoring Framework</span></div></div>
+      <div class="tag">Internal strategic assessment · Q1 2026</div>
+    </header>
+
+    <section class="hero">
+      <div class="card hero-main">
+        <div class="kicker">Operational Market Evaluation</div>
+        <h1>Trade Barriers, Competition & Logistics Scoring</h1>
+        <p>This page presents a focused market scoring view for Ajax Systems expansion planning. The model compares Germany, Poland, UAE, USA and UK using three operational criteria from the scoring framework: trade barriers, competition intensity and logistics complexity.</p>
+      </div>
+      <div class="card hero-side">
+        <div class="mini"><span>Highest final weighted score</span><div class="num">UAE · 4.30</div></div>
+        <div class="mini"><span>Best operational subtotal from selected criteria</span><div class="num">Poland · 2.10</div></div>
+        <div class="mini"><span>Scoring scale</span><div class="num">1–5</div><span>1 = unfavorable, 5 = highly favorable</span></div>
+      </div>
+    </section>
+
+    <section class="grid grid-3">
+      <div class="card metric"><h3>Trade Barrier Score</h3><p>Measures market-entry friction: regulation, certification, customs procedures and import restrictions. Higher score means easier entry.</p></div>
+      <div class="card metric"><h3>Competition Intensity</h3><p>Measures competitive pressure after normalization. Higher score means the market is more attractive from a competition standpoint.</p></div>
+      <div class="card metric"><h3>Logistics Complexity</h3><p>Measures distribution feasibility after normalization. Higher score means logistics are easier and more scalable.</p></div>
+    </section>
+
+    <section class="section two">
+      <div class="card table-card">
+        <h2>Scoring Methodology</h2>
+        <p class="section-intro">The three selected criteria are weighted according to their operational importance in the expansion model.</p>
+        <div class="formula">
+          Operational Subtotal =<br>
+          (Trade Barriers × 0.20) +<br>
+          (Competition Intensity × 0.15) +<br>
+          (Logistics Complexity × 0.10)
+        </div>
+        <br>
+        <table>
+          <thead><tr><th>Criterion</th><th>Weight</th></tr></thead>
+          <tbody>
+            <tr><td>Trade Barriers</td><td>20%</td></tr>
+            <tr><td>Competition Intensity</td><td>15%</td></tr>
+            <tr><td>Logistics Complexity</td><td>10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card">
+        <h2>Final Weighted Scores</h2>
+        <p class="section-intro">Final scores come from the full scoring sheet. This website focuses on the three operational criteria while keeping the final ranking visible.</p>
+        <div class="rank"><b>UAE</b><div class="bar" style="flex:1"><i style="width:86%"></i></div><span class="value">4.30</span></div>
+        <div class="rank"><b>Germany</b><div class="bar" style="flex:1"><i style="width:67%"></i></div><span class="value">3.35</span></div>
+        <div class="rank"><b>UK</b><div class="bar" style="flex:1"><i style="width:62%"></i></div><span class="value">3.10</span></div>
+        <div class="rank"><b>Poland</b><div class="bar" style="flex:1"><i style="width:59%"></i></div><span class="value">2.95</span></div>
+        <div class="rank"><b>USA</b><div class="bar" style="flex:1"><i style="width:56%"></i></div><span class="value">2.80</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card table-card">
+        <h2>Raw Input Values</h2>
+        <p class="section-intro">These are the original market input values used before normalization into the 1–5 scoring scale.</p>
+        <table>
+          <thead><tr><th>Criterion</th><th>Germany</th><th>Poland</th><th>UAE</th><th>USA</th><th>UK</th><th>Importance</th></tr></thead>
+          <tbody>
+            <tr><td>Trade barrier score</td><td>20</td><td>15</td><td>5</td><td>45</td><td>25</td><td>High</td></tr>
+            <tr><td>Competition intensity</td><td>8</td><td>5</td><td>4</td><td>10</td><td>7</td><td>Medium</td></tr>
+            <tr><td>Logistics complexity</td><td>3</td><td>2</td><td>6</td><td>9</td><td>4</td><td>Medium</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card table-card">
+        <h2>Normalized Scoring Table</h2>
+        <p class="section-intro">Raw values are converted into a comparable 1–5 score. For cost/risk-based indicators, lower raw complexity or barrier values translate into stronger normalized scores.</p>
+        <table>
+          <thead><tr><th>Criterion</th><th>Weight</th><th>Germany</th><th>Poland</th><th>UAE</th><th>USA</th><th>UK</th><th>Max</th></tr></thead>
+          <tbody>
+            <tr><td>Trade barriers</td><td>20%</td><td><span class="score-pill">4</span></td><td><span class="score-pill">5</span></td><td><span class="score-pill">5</span></td><td><span class="score-pill">1</span></td><td><span class="score-pill">3</span></td><td>5</td></tr>
+            <tr><td>Competition intensity</td><td>15%</td><td><span class="score-pill">2</span></td><td><span class="score-pill">4</span></td><td><span class="score-pill">5</span></td><td><span class="score-pill">1</span></td><td><span class="score-pill">3</span></td><td>5</td></tr>
+            <tr><td>Logistics complexity</td><td>10%</td><td><span class="score-pill">5</span></td><td><span class="score-pill">5</span></td><td><span class="score-pill">2</span></td><td><span class="score-pill">1</span></td><td><span class="score-pill">4</span></td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card table-card calc">
+        <h2>Operational Subtotal Calculations</h2>
+        <p class="section-intro">This calculation shows only the contribution of the three selected criteria to the overall model.</p>
+        <table>
+          <thead><tr><th>Country</th><th>Calculation</th><th>Operational Subtotal</th><th>Final Weighted Score</th></tr></thead>
+          <tbody>
+            <tr><td>Germany</td><td><small>(4×0.20) + (2×0.15) + (5×0.10)</small></td><td>1.60</td><td>3.35</td></tr>
+            <tr><td>Poland</td><td><small>(5×0.20) + (4×0.15) + (5×0.10)</small></td><td>2.10</td><td>2.95</td></tr>
+            <tr><td>UAE</td><td><small>(5×0.20) + (5×0.15) + (2×0.10)</small></td><td>1.95</td><td>4.30</td></tr>
+            <tr><td>USA</td><td><small>(1×0.20) + (1×0.15) + (1×0.10)</small></td><td>0.45</td><td>2.80</td></tr>
+            <tr><td>UK</td><td><small>(3×0.20) + (3×0.15) + (4×0.10)</small></td><td>1.45</td><td>3.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="note">
+        <strong>Strategic interpretation:</strong> UAE leads the final weighted ranking due to strong overall market attractiveness in the full framework. Poland has the strongest operational subtotal across these three selected criteria, mainly because it combines low trade barriers, favorable competition scoring and efficient logistics. USA remains strategically important but scores lower on these operational factors due to regulatory, competitive and logistics complexity.
+      </div>
+    </section>
+
+    <div class="footer">Ajax Systems market scoring page · Prepared for strategic market comparison</div>
+  </div>
+</body>
+</html>
